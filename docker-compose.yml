@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: pcc
+    ports:
+      - "5432:5432"
+    volumes:
+      - pcc_db:/var/lib/postgresql/data
+
+volumes:
+  pcc_db:
+
+

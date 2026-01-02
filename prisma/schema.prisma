@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum CaptureType {
+  NOTE
+  DECISION
+  CONTACT_EVENT
+  DRAFT
+}
+
+model User {
+  id           String    @id @default(uuid())
+  email        String    @unique
+  passwordHash String
+  createdAt    DateTime  @default(now())
+
+  sessions Session[]
+  captures Capture[]
+  contacts Contact[]
+}
+
+model Session {
+  token     String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Capture {
+  id        String      @id @default(uuid())
+  userId    String
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      CaptureType
+  title     String?
+  body      String
+  tags      String[]
+  pinned    Boolean     @default(false)
+  createdAt DateTime    @default(now())
+
+  @@index([userId, createdAt])
+  @@index([userId, pinned])
+}
+
+model Contact {
+  id          String       @id @default(uuid())
+  userId      String
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  displayName String
+  handle      String?
+  notes       String?
+  createdAt   DateTime     @default(now())
+  events      ContactEvent[]
+
+  @@index([userId, displayName])
+}
+
+model ContactEvent {
+  id        String   @id @default(uuid())
+  contactId String
+  contact   Contact  @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  happenedAt DateTime
+  summary   String
+  createdAt DateTime @default(now())
+
+  @@index([contactId, happenedAt])
+}
+
+
