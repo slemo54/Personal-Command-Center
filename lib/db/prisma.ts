@@ -14,4 +14,12 @@ export function getPrisma(): PrismaClient | null {
   return globalForPrisma.__pccPrisma;
 }
 
+export function getPrismaOrThrow(): PrismaClient {
+  const prisma = getPrisma();
+  if (!prisma) {
+    throw new Error("DATABASE_URL mancante: configura il database Postgres");
+  }
+  return prisma;
+}
+
 
