@@ -14,14 +14,20 @@ Per un’app chiamata `brain`:
 1) **Create Application**
 2) **Git**: scegli repo + branch `main`
 3) **Auto Deploy**: ON
-4) **Environment**
-   - `DATABASE_URL`
-   - `AUTH_SECRET`
-5) **Domains**
+4) **Database (Postgres)**
+   - crea/attacca un Postgres in Dokploy (stesso progetto)
+   - prepara la stringa `DATABASE_URL` (formato Prisma):
+     - `postgresql://USER:PASSWORD@HOST:5432/DB?schema=public`
+5) **Environment**
+   - `DATABASE_URL` (obbligatoria)
+   - `AUTH_SECRET` (consigliata)
+6) **Domains**
    - aggiungi `NOMEAPP.72-60-164-78.sslip.io`
-6) **SSL/Certificates**
+7) **SSL/Certificates**
    - abilita **Let’s Encrypt**
-7) **Deploy** (prima volta manuale)
+8) **Deploy** (prima volta manuale)
+
+> Nota: l'app esegue automaticamente `prisma migrate deploy` su `npm start`, quindi le migrazioni vengono applicate in autonomia.
 
 ## Aggiornamenti (sempre)
 - **commit + push su `main`** → Dokploy deploya automaticamente.
