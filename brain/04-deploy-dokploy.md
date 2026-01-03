@@ -87,6 +87,10 @@ postgresql://pcc:superpassword@pcc-db:5432/pcc?schema=public
 
 ### 4.1 Build/Start/Port (cosa controllare)
 In base a come Dokploy presenta i campi, verifica che:
+- **Build Path / Root Directory**
+  - se il progetto è nella root del repo: usa `.` (punto)
+  - se è in una sottocartella: usa `nome-cartella` (senza slash iniziale)
+  - evita `"/"` o `"/nome-cartella"`: spesso causano errori di directory non trovata
 - **Build command** usi il build npm (spesso basta il default):
   - `npm ci` (o `npm install`)
   - `npm run build`
@@ -164,6 +168,12 @@ Da qui in avanti:
 3) verifica in “Deployments” che la nuova release sia OK
 
 ## 10) Troubleshooting rapido (errori tipici)
+- **Failed to read app source directory (Nixpacks)**:
+  - quasi sempre significa che Dokploy/Nixpacks sta puntando a una directory che **non esiste**
+  - controlla il campo **Build Path / Root Directory**:
+    - root repo: `.` (non `"/"`)
+    - sottocartella: `personal-command-center` (non `"/personal-command-center"`)
+  - se il repo è privato, controlla che la GitHub App di Dokploy abbia accesso al repo (altrimenti il clone fallisce e la cartella sorgente non viene creata)
 - **Let’s Encrypt non emette**: 80/443 chiuse, dominio non raggiungibile, routing host non corretto.
 - **502/Bad Gateway**: porta interna sbagliata (metti 3000) o app non ascolta.
 - **Deploy ok ma pagina vuota**: controlla logs runtime, errori Next.
