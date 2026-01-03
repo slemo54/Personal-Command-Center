@@ -99,7 +99,17 @@ In base a come Dokploy presenta i campi, verifica che:
 - **Internal port** dell’app sia:
   - `3000` (default di Next)
 
-Se Dokploy ti chiede “Port” o “Expose port”, metti **3000**.
+Se Dokploy ti chiede “Port” o “Internal Port”, metti **3000**.
+
+#### Importante: Host port vs Internal port (per non “incastrarti” con Dokploy)
+- **Internal port** = la porta *dentro il container* su cui ascolta Next (3000).
+- **Host published port** = la porta pubblicata direttamente sull’IP del server (es. `72.60.164.78:3000`).
+
+Il pannello Dokploy usa già **la porta host 3000**. Quindi:
+- NON pubblicare la tua app sulla **host port 3000**.
+- Se usi un dominio (Traefik/SSL), in genere **non serve pubblicare nessuna host port**: bastano 80/443 e il routing per host.
+
+Se invece vuoi anche accesso diretto via IP (senza dominio), pubblica una porta diversa, es. **3001**.
 
 > Se port sbagliata: vedrai 502/Bad Gateway o un’app irraggiungibile anche se il container è “running”.
 
@@ -174,6 +184,12 @@ Da qui in avanti:
     - root repo: `.` (non `"/"`)
     - sottocartella: `personal-command-center` (non `"/personal-command-center"`)
   - se il repo è privato, controlla che la GitHub App di Dokploy abbia accesso al repo (altrimenti il clone fallisce e la cartella sorgente non viene creata)
+- **port '3000' is already in use by service 'dokploy'**:
+  - stai cercando di pubblicare la tua app sulla **host port 3000**, ma è già usata dal pannello Dokploy
+  - soluzione:
+    - lascia **Internal port = 3000**
+    - disabilita la pubblicazione della **host port**, oppure cambia host port in **3001**
+    - poi Redeploy
 - **Let’s Encrypt non emette**: 80/443 chiuse, dominio non raggiungibile, routing host non corretto.
 - **502/Bad Gateway**: porta interna sbagliata (metti 3000) o app non ascolta.
 - **Deploy ok ma pagina vuota**: controlla logs runtime, errori Next.
