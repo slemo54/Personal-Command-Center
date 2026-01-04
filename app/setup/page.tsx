@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 
 import { getAuthStore } from "@/lib/auth/store";
 
+export const dynamic = "force-dynamic";
+
 export default async function SetupPage(props: {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
 }) {

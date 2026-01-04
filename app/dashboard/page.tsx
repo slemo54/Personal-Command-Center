@@ -4,6 +4,8 @@ import { requireSession } from "@/lib/auth/requireSession";
 import { getPrismaOrThrow } from "@/lib/db/prisma";
 import { createCapture, pinCapture, unpinCapture } from "./actions";
 
+export const dynamic = "force-dynamic";
+
 type SearchParams = Record<string, string | string[] | undefined>;
 
 function readParam(sp: SearchParams, key: string): string {

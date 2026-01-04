@@ -7,7 +7,12 @@ import type { SessionToken } from "./types";
 
 const databaseUrl = process.env.DATABASE_URL;
 
-describe.skipIf(!databaseUrl)("prisma auth store (integration)", () => {
+if (!databaseUrl) {
+  describe("prisma auth store (integration)", () => {
+    it.skip("skipped: DATABASE_URL non impostata", () => {});
+  });
+} else {
+  describe("prisma auth store (integration)", () => {
   const prisma = new PrismaClient({
     datasources: {
       db: {
@@ -61,6 +66,7 @@ describe.skipIf(!databaseUrl)("prisma auth store (integration)", () => {
     const session = await store.findSessionByToken(token as SessionToken);
     expect(session).toBe(null);
   });
-});
+  });
+}
 
 

@@ -6,6 +6,8 @@ import { getAuthStore } from "@/lib/auth/store";
 import { SESSION_COOKIE_NAME } from "@/lib/auth/sessionCookies";
 import type { SessionToken } from "@/lib/auth/types";
 
+export const dynamic = "force-dynamic";
+
 export default async function LoginPage(props: {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
 }) {
