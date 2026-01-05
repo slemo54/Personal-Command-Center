@@ -21,18 +21,25 @@ export async function POST(request: Request) {
   });
 
   if (!parsed.success) {
-    return NextResponse.redirect(new URL("/login?error=invalid", request.url));
+    return new NextResponse(null, {
+      status: 303,
+      headers: { Location: "/login?error=invalid" },
+    });
   }
 
   const store = getAuthStore();
   const result = await loginWithPassword({ store, ...parsed.data });
   if (!result.ok) {
-    return NextResponse.redirect(
-      new URL("/login?error=invalid_credentials", request.url),
-    );
+    return new NextResponse(null, {
+      status: 303,
+      headers: { Location: "/login?error=invalid_credentials" },
+    });
   }
 
-  const response = NextResponse.redirect(new URL("/dashboard", request.url));
+  const response = new NextResponse(null, {
+    status: 303,
+    headers: { Location: "/dashboard" },
+  });
   response.cookies.set(SESSION_COOKIE_NAME, result.token, getSessionCookieOptions());
   return response;
 }

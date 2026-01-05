@@ -5,7 +5,7 @@ import { getAuthStore } from "@/lib/auth/store";
 import { SESSION_COOKIE_NAME } from "@/lib/auth/sessionCookies";
 import type { SessionToken } from "@/lib/auth/types";
 
-export async function POST(request: Request) {
+export async function POST() {
   const cookieStore = await cookies();
   const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
 
@@ -14,7 +14,10 @@ export async function POST(request: Request) {
     await store.deleteSessionByToken(token as SessionToken);
   }
 
-  const response = NextResponse.redirect(new URL("/login", request.url));
+  const response = new NextResponse(null, {
+    status: 303,
+    headers: { Location: "/login" },
+  });
   response.cookies.delete(SESSION_COOKIE_NAME);
   return response;
 }

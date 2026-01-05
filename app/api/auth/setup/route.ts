@@ -21,18 +21,25 @@ export async function POST(request: Request) {
   });
 
   if (!parsed.success) {
-    return NextResponse.redirect(new URL("/setup?error=invalid", request.url));
+    return new NextResponse(null, {
+      status: 303,
+      headers: { Location: "/setup?error=invalid" },
+    });
   }
 
   const store = getAuthStore();
   const result = await setupFirstUser({ store, ...parsed.data });
   if (!result.ok) {
-    return NextResponse.redirect(
-      new URL("/login?error=already_setup", request.url),
-    );
+    return new NextResponse(null, {
+      status: 303,
+      headers: { Location: "/login?error=already_setup" },
+    });
   }
 
-  const response = NextResponse.redirect(new URL("/dashboard", request.url));
+  const response = new NextResponse(null, {
+    status: 303,
+    headers: { Location: "/dashboard" },
+  });
   response.cookies.set(SESSION_COOKIE_NAME, result.token, getSessionCookieOptions());
   return response;
 }
