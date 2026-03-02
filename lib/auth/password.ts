@@ -6,6 +6,10 @@ export async function hashPassword(plain: string): Promise<string> {
   return await bcrypt.hash(plain, SALT_ROUNDS);
 }
 
+export function hashPasswordSync(plain: string): string {
+  return bcrypt.hashSync(plain, SALT_ROUNDS);
+}
+
 export async function verifyPassword(
   plain: string,
   hash: string,

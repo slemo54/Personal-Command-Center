@@ -69,6 +69,12 @@ export default async function SetupPage(props: {
           >
             Crea utente
           </button>
+
+          <div className="rounded-lg border border-yellow-500/30 bg-yellow-500/10 p-3 text-sm">
+            <p className="font-medium">Utente predefinito:</p>
+            <p>Email: <code>admin@mjs.local</code></p>
+            <p>Password: <code>admin123456</code></p>
+          </div>
         </form>
 
         <div className="text-sm text-foreground/70">

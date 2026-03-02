@@ -1,5 +1,6 @@
 import type { AuthStore, Session, SessionToken, User } from "./types";
 import { createUserId } from "./ids";
+import { hashPasswordSync, verifyPassword } from "./password";
 
 export type MemoryAuthState = {
   users: User[];
@@ -10,10 +11,20 @@ const globalForAuth = globalThis as unknown as {
   __pccAuthState?: MemoryAuthState;
 };
 
+// Hardcoded admin for demo
+const ADMIN_EMAIL = "admin@mjs.local";
+const ADMIN_PASSWORD = "admin123456";
+
 function getState(): MemoryAuthState {
-  if (!globalForAuth.__pccAuthState) {
-    globalForAuth.__pccAuthState = { users: [], sessions: [] };
-  }
+  // Always recreate to ensure clean state
+  const defaultUser = {
+    id: createUserId(),
+    email: ADMIN_EMAIL,
+    passwordHash: hashPasswordSync(ADMIN_PASSWORD),
+    createdAt: new Date(),
+  };
+  globalForAuth.__pccAuthState = { users: [defaultUser], sessions: [] };
+  console.log("[Auth] Created default user:", ADMIN_EMAIL);
   return globalForAuth.__pccAuthState;
 }
 
@@ -44,8 +55,12 @@ export function createMemoryAuthStore(
     },
 
     async findUserByEmail(email) {
-      const target = email.toLowerCase();
-      return state.users.find((u) => u.email === target) ?? null;
+      const target = email.toLowerCase().trim();
+      console.log("[Auth] Looking for user:", target);
+      console.log("[Auth] Available users:", state.users.map(u => u.email));
+      const user = state.users.find((u) => u.email === target) ?? null;
+      console.log("[Auth] Found user:", user ? "yes" : "no");
+      return user;
     },
 
     async createSession(input) {
@@ -78,5 +93,3 @@ export function createMemoryAuthStore(
     },
   };
 }
-
-
