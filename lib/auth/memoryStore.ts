@@ -1,6 +1,6 @@
 import type { AuthStore, Session, SessionToken, User } from "./types";
 import { createUserId } from "./ids";
-import { hashPasswordSync, verifyPassword } from "./password";
+import { hashPasswordSync } from "./password";
 
 export type MemoryAuthState = {
   users: User[];
